@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --luna-bg: #FFF9FA;
+  --luna-outer: #F7EDF0;
+  --luna-card: #FFFFFF;
+  --luna-accent: #E5738A;
+  --luna-accent-soft: #F4A9B8;
+  --luna-secondary: #4A2580;
+  --luna-text: #2E1F38;
+  --luna-muted: #8A7A90;
+  --luna-line: #F3E3E8;
+}
+
+.dark {
+  --luna-bg: #131115;
+  --luna-outer: #0B0A0C;
+  --luna-card: #1D1A21;
+  --luna-accent: #D46A7E;
+  --luna-accent-soft: #7A4352;
+  --luna-secondary: #8B68C7;
+  --luna-text: #EFE7EC;
+  --luna-muted: #9B91A1;
+  --luna-line: #2A2630;
+}
+
+@theme inline {
+  --color-bg: var(--luna-bg);
+  --color-outer: var(--luna-outer);
+  --color-card: var(--luna-card);
+  --color-accent: var(--luna-accent);
+  --color-accent-soft: var(--luna-accent-soft);
+  --color-secondary: var(--luna-secondary);
+  --color-ink: var(--luna-text);
+  --color-muted: var(--luna-muted);
+  --color-line: var(--luna-line);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background: var(--luna-outer);
+  color: var(--luna-text);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iOS: 16px altı input'larda otomatik yakınlaştırmayı önle */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 44px;
+}
+
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pl-safe { padding-left: env(safe-area-inset-left); }
+.pr-safe { padding-right: env(safe-area-inset-right); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes luna-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes luna-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-sheet { animation: luna-sheet-in 0.25s ease-out; }
+.animate-fade { animation: luna-fade-in 0.2s ease-out; }
